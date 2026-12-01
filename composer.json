@@ -1,12 +1,14 @@
 {
     "autoload": {
         "psr-4": {
-            "Aoc2025\\": "src/"
+            "Aoc2025\\": "src/2025/",
+            "Aoc2026\\": "src/2026/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Aoc2025\\Tests\\": "tests/"
+            "Aoc2025\\Tests\\": "tests/2025/",
+            "Aoc2026\\Tests\\": "tests/2026/"
         }
     },
     "require-dev": {
