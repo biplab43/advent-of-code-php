@@ -5,12 +5,12 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 // Usage:
-//   php run.php 1 1   -> Day 01 Part 1
-//   php run.php 1 2   -> Day 01 Part 2
-//   php run.php 10 1  -> Day 10 Part 1
+//   php run.php 1 1         -> Day 01 Part 1, current year
+//   php run.php 1 2 2025    -> Day 01 Part 2, 2025
 
 $day  = $argv[1] ?? null;
 $part = $argv[2] ?? null;
+$year = $argv[3] ?? date('Y');
 
 if ($day === null || $part === null) {
     fwrite(STDERR, "Usage: php run.php <day> <part>\n");
@@ -21,8 +21,8 @@ if ($day === null || $part === null) {
 $day  = str_pad((string) $day, 2, '0', STR_PAD_LEFT); // 1 -> "01"
 $part = (string) $part;
 
-// Build class name like Aoc2025\Day01\Part1
-$class = "Aoc2025\\Day{$day}\\Part{$part}";
+// Build class name like Aoc2026\Day01\Part1
+$class = "Aoc{$year}\\Day{$day}\\Part{$part}";
 
 if (!class_exists($class)) {
     fwrite(STDERR, "Class {$class} not found.\n");
